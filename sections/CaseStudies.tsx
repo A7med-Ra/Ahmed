@@ -84,7 +84,9 @@ export default function CaseStudies({ imageGroups }: { imageGroups: string[] }) 
             const projectIndex = projects.filter(item => item.contentInProgress).indexOf(project);
             const images = imageGroups.slice(projectIndex * 3, projectIndex * 3 + 3);
             const hasCover = Boolean(project.contentInProgress && images.length === 3);
-            const title = project.comingSoonTitle?.[lang] ?? t(`cases.items.${project.id}.name`);
+            const title = project.contentInProgress
+              ? t(`cases.clients.${project.id}`)
+              : project.comingSoonTitle?.[lang] ?? t(`cases.items.${project.id}.name`);
             return (
               <motion.article
                 id={`project-${project.id}`}

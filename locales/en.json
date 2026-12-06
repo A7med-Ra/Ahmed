@@ -101,6 +101,13 @@
   ]
  },
  "cases": {
+  "clients": {
+   "silver-sparkle": "Silver Sparkle",
+   "online-delta-store": "Online Delta Store",
+   "alkhwarizmi": "Alkhwarizmi",
+   "ratib": "Ratib",
+   "alqimam-alshamikha": "Al Qimam Al Shamikha Institute"
+  },
   "title": "How do we turn effort into results?",
   "subtitle": "Every design here is built on customer psychology. We look for the words that comfort, not the design that annoys.",
   "read": "Explore Case Study",

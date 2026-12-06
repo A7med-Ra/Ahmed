@@ -7,4 +7,5 @@ export type Project = {
   contentInProgress?: boolean;
   comingSoonTitle?: Record<Lang, string>;
   comingSoonDescription?: Record<Lang, string>;
+  glowClass?: string;
 };

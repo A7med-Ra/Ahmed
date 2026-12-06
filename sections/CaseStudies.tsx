@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Lock, X } from "lucide-react";
+import { Lock, X, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useLang } from "@/hooks/useLang";
 import { projects } from "@/data/projects";
@@ -15,11 +16,13 @@ const modalCopy = {
     status: "قيد التجهيز",
     message: "شغالين حالياً على تجهيز دراسة الحالة وكتابة المحتوى التفصيلي لهذا المشروع.. برجاء المحاولة لاحقاً.",
     close: "إغلاق",
+    dismiss: "حسناً، فهمت",
   },
   en: {
-    status: "In progress",
+    status: "In Progress",
     message: "We're currently working on the detailed case study and copywriting for this project. Please check back soon.",
     close: "Close",
+    dismiss: "Got it",
   },
 };
 
@@ -108,7 +111,7 @@ export default function CaseStudies({ imageGroups }: { imageGroups: string[] }) 
                   <span className="sr-only">{hasCover ? `${title} — ${t("cases.read")}` : title}</span>
                   <div className="w-full p-3 pb-0">
                     {hasCover ? (
-                      <ProjectCoverCollage images={images} badge={t(`cases.filters.${project.category}`)} alt={title} />
+                      <ProjectCoverCollage images={images} badge={t(`cases.filters.${project.category}`)} alt={title} glowClass={project.glowClass ?? "bg-gradient-to-tr from-accent/30 via-sky-400/20 to-indigo-500/20"} />
                     ) : (
                       <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-100/90 dark:border-white/5 dark:bg-[#0B1120]">
                         <div className="flex h-20 w-20 items-center justify-center rounded-full border border-accent/25 bg-accent/10 text-accent shadow-[0_0_35px_rgb(var(--color-accent)/0.25)]"><Lock size={32} strokeWidth={1.8} aria-hidden="true" /></div>
@@ -157,9 +160,9 @@ export default function CaseStudies({ imageGroups }: { imageGroups: string[] }) 
         <Link href="/gallery/" className="inline-flex items-center gap-2 rounded-full border border-accent/40 px-6 py-3 font-semibold text-accent transition hover:bg-accent hover:text-onaccent">{lang === "ar" ? "شاهد جميع التصاميم ←" : "View all designs →"}</Link>
       </div>
 
-      <AnimatePresence>
+      {typeof document !== "undefined" && createPortal(<AnimatePresence>
         {selectedProject && <motion.div
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.2 }}
           onMouseDown={event => { if (event.target === event.currentTarget) setSelectedId(null); }}
           role="presentation"
@@ -167,15 +170,18 @@ export default function CaseStudies({ imageGroups }: { imageGroups: string[] }) 
           <motion.div
             role="dialog" aria-modal="true" aria-labelledby="progress-title" aria-describedby="progress-description"
             initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96, y: 8 }} transition={{ duration: reduceMotion ? 0 : 0.22 }}
-            className="relative w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-7 text-slate-900 shadow-2xl dark:border-white/10 dark:bg-[#111827] dark:text-white sm:p-9"
+            className="relative w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 text-center text-slate-900 shadow-2xl dark:border-white/10 dark:bg-[#0F172A] dark:text-white sm:p-8"
           >
             <button type="button" onClick={() => setSelectedId(null)} aria-label={text.close} className="absolute right-4 top-4 rounded-full border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-100 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/10"><X size={20} /></button>
+            <motion.div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-orange-500/30 bg-orange-500/15 text-orange-500" initial={reduceMotion ? false : { rotate: -180, scale: 0.5 }} animate={reduceMotion ? undefined : { rotate: 0, scale: 1, boxShadow: ["0 0 0 0 rgba(249,115,22,0)", "0 0 26px 5px rgba(249,115,22,0.22)", "0 0 0 0 rgba(249,115,22,0)"] }} transition={{ duration: reduceMotion ? 0 : 0.7, boxShadow: { duration: 1.8, repeat: Infinity } }}><XCircle size={31} strokeWidth={1.8} aria-hidden="true" /></motion.div>
             <span className="inline-flex rounded-full border border-orange-400/30 bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-600 dark:text-orange-300">{text.status}</span>
-            <h2 id="progress-title" className="mt-5 pe-8 text-2xl font-bold">{selectedProject.comingSoonTitle?.[lang]}</h2>
+            <h2 id="progress-title" className="mt-4 text-2xl font-bold">{text.status}</h2>
+            <span className="mt-3 inline-flex max-w-full truncate rounded-full bg-slate-100 px-3.5 py-1.5 text-sm font-medium text-slate-600 dark:bg-white/5 dark:text-slate-300">{selectedProject.comingSoonTitle?.[lang]}</span>
             <p id="progress-description" className="mt-4 leading-8 text-slate-600 dark:text-slate-300" dir={lang === "ar" ? "rtl" : "ltr"}>{text.message}</p>
+            <button type="button" onClick={() => setSelectedId(null)} className="mt-7 w-full rounded-xl bg-accent px-5 py-3 font-semibold text-onaccent shadow-lg shadow-accent/20 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{text.dismiss}</button>
           </motion.div>
         </motion.div>}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </section>
   );
 }

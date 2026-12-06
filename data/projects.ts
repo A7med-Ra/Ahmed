@@ -11,6 +11,7 @@ export const projects: Project[] = [
     category: "services",
     image: "",
     contentInProgress: true,
+    glowClass: "bg-gradient-to-tr from-cyan-500/35 via-sky-400/25 to-blue-600/20",
     comingSoonTitle: { ar: "سيلفر سباركل", en: "Silver Sparkle" },
     comingSoonDescription: {
       ar: "تحويل عروض التنظيف التقليدية إلى هوية بصرية ورسائل بيعية تخطف العميل من أول نظرة.",
@@ -22,6 +23,7 @@ export const projects: Project[] = [
     category: "services",
     image: "",
     contentInProgress: true,
+    glowClass: "bg-gradient-to-tr from-teal-400/35 via-cyan-500/25 to-blue-500/20",
     comingSoonTitle: { ar: "أونلاين دلتا ستور", en: "Online Delta Store" },
     comingSoonDescription: {
       ar: "تسويق كراسي وتجهيزات العيادات الطبية بزاوية الراحة والاحترافية للطبيب.",
@@ -33,6 +35,7 @@ export const projects: Project[] = [
     category: "software",
     image: "",
     contentInProgress: true,
+    glowClass: "bg-gradient-to-tr from-emerald-500/35 via-teal-400/25 to-sky-600/20",
     comingSoonTitle: { ar: "الخوارزمي", en: "Alkhwarizmi" },
     comingSoonDescription: {
       ar: "من بيع أنظمة الكاشير والفواتير الإلكترونية وإدارة الفنادق إلى بيع راحة البال والسيطرة الكاملة على التشغيل.",
@@ -44,6 +47,7 @@ export const projects: Project[] = [
     category: "software",
     image: "",
     contentInProgress: true,
+    glowClass: "bg-gradient-to-tr from-blue-600/35 via-indigo-500/20 to-amber-500/25",
     comingSoonTitle: { ar: "رتب", en: "Ratib" },
     comingSoonDescription: {
       ar: "تبسيط نظام إدارة مكاتب الاستقدام برسائل واضحة تخاطب أوجاع صاحب المكتب.",
@@ -55,6 +59,7 @@ export const projects: Project[] = [
     category: "services",
     image: "",
     contentInProgress: true,
+    glowClass: "bg-gradient-to-tr from-red-600/40 via-rose-500/25 to-slate-800/30",
     comingSoonTitle: { ar: "معهد القمم الشامخة", en: "Al Qimam Al Shamikha Institute" },
     comingSoonDescription: {
       ar: "صياغة حملات متكاملة تجمع بين الوعي الصحي والعروض القوية لجذب المشتركين.",

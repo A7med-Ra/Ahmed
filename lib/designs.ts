@@ -22,5 +22,5 @@ export function getPortfolioImages(folder: "images" | "gallery") {
 }
 
 export function getProjectImageGroups() {
-  return getPortfolioImages("images").map(item => item.image);
+  return getPortfolioImages("images").map(item => item.image.replace("/images/", "/images/thumbs/"));
 }

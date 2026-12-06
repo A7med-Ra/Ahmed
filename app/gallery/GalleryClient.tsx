@@ -69,7 +69,7 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
             type="button"
             onClick={() => setSelected(item.id)}
             aria-label={`${item.title}, ${itemIndex + 1} / ${items.length}`}
-            className="gallery-item block w-full overflow-hidden rounded-2xl text-start transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            className="gallery-item block w-full overflow-hidden rounded-2xl bg-slate-800/60 text-start transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
             <img src={asset(item.image)} alt={item.title} loading="lazy" decoding="async" className="block h-auto w-full rounded-2xl object-contain" />
           </button>)}
@@ -86,7 +86,7 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
       <button type="button" onClick={() => setSelected(null)} aria-label={text.close} className="absolute right-5 top-5 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20"><X /></button>
       {items.length > 1 && <button type="button" onClick={event => { event.stopPropagation(); move(-1); }} aria-label={text.previous} className="absolute left-3 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:left-8"><ChevronLeft /></button>}
       <figure className="flex h-full max-h-[92vh] w-full max-w-6xl flex-col items-center justify-center" onClick={event => event.stopPropagation()}>
-        <img src={asset(current.image)} alt={current.title} className="max-h-[82vh] max-w-full object-contain" />
+        <img src={asset(current.image)} alt={current.title} decoding="async" className="max-h-[82vh] max-w-full bg-slate-800/60 object-contain" />
         <figcaption className="mt-3 text-center text-white">{current.title}<span className="ms-3 text-white/60">{index + 1} / {items.length}</span></figcaption>
       </figure>
       {items.length > 1 && <button type="button" onClick={event => { event.stopPropagation(); move(1); }} aria-label={text.next} className="absolute right-3 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:right-8"><ChevronRight /></button>}

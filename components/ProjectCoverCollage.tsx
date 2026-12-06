@@ -17,7 +17,7 @@ export default function ProjectCoverCollage({ images, badge, alt, glowClass }: {
             }`}
             style={{ zIndex: index === 1 ? 20 : index === 0 ? 10 : 9 }}
           >
-            <img src={asset(image)} alt={index === 1 ? alt : ""} aria-hidden={index !== 1} className="h-full w-full rounded-lg object-contain" loading="lazy" decoding="async" />
+            <img src={asset(image)} alt={index === 1 ? alt : ""} aria-hidden={index !== 1} className="h-full w-full rounded-lg bg-slate-800/60 object-contain" loading="lazy" decoding="async" />
           </div>
         ))}
       </div>

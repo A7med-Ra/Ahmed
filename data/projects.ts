@@ -19,15 +19,15 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "online-delta-store",
+    id: "online-dental-store",
     category: "services",
     image: "",
     contentInProgress: true,
     glowClass: "bg-gradient-to-tr from-teal-400/35 via-cyan-500/25 to-blue-500/20",
-    comingSoonTitle: { ar: "أونلاين دلتا ستور", en: "Online Delta Store" },
+    comingSoonTitle: { ar: "أونلاين دنتل ستور", en: "Online Dental Store" },
     comingSoonDescription: {
-      ar: "تسويق كراسي وتجهيزات العيادات الطبية بزاوية الراحة والاحترافية للطبيب.",
-      en: "Marketing medical clinic chairs and equipment around comfort and professionalism for doctors.",
+      ar: "تسويق وحدات وتجهيزات عيادات الأسنان بزاوية الراحة والموثوقية للطبيب.",
+      en: "Marketing dental units and clinic equipment with a focus on reliability and trust for dentists.",
     },
   },
   {

@@ -2,18 +2,18 @@ import { asset } from "@/lib/asset";
 
 export default function ProjectCoverCollage({ images, badge, alt, glowClass }: { images: string[]; badge: string; alt: string; glowClass: string }) {
   return (
-    <div className="group/collage relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-200/60 bg-gradient-to-br from-slate-100 via-white to-slate-200 px-5 dark:border-white/10 dark:from-slate-900 dark:via-[#111827] dark:to-slate-800">
+    <div className="group/collage relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-200/60 bg-gradient-to-br from-slate-100 via-white to-slate-200 px-5 dark:border-white/10 dark:from-slate-900 dark:via-[#111827] dark:to-slate-800">
       <div className={`pointer-events-none absolute inset-[14%] rounded-full blur-2xl opacity-80 transition-opacity group-hover/collage:opacity-100 ${glowClass}`} aria-hidden="true" />
-      <div className="relative flex h-[64%] w-full max-w-[390px] items-center justify-center [perspective:1000px]">
+      <div className="relative flex h-full w-full items-center justify-center -space-x-3 [perspective:1000px]">
         {images.map((image, index) => (
           <div
             key={image}
-            className={`absolute aspect-[4/5] h-auto w-[42%] overflow-hidden rounded-xl border border-white/80 bg-white p-1 shadow-xl transition-transform duration-500 ease-out dark:border-white/20 dark:bg-slate-950 ${
+            className={`relative h-[78%] aspect-[4/5] w-auto shrink-0 overflow-hidden rounded-xl border border-white/80 bg-white p-1 shadow-xl transition-transform duration-500 ease-out dark:border-white/20 dark:bg-slate-950 ${
               index === 0
-                ? "-translate-x-[75%] -rotate-12 scale-[.88] group-hover/collage:-translate-x-[94%] group-hover/collage:-rotate-[16deg]"
+                ? "-rotate-6 scale-[.88] group-hover/collage:-rotate-12"
                 : index === 1
                   ? "z-20 scale-105 shadow-2xl group-hover/collage:scale-110"
-                  : "translate-x-[75%] rotate-12 scale-[.88] group-hover/collage:translate-x-[94%] group-hover/collage:rotate-[16deg]"
+                  : "rotate-6 scale-[.88] group-hover/collage:rotate-12"
             }`}
             style={{ zIndex: index === 1 ? 20 : index === 0 ? 10 : 9 }}
           >

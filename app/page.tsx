@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Hero from "@/sections/Hero";
 import GrowthAudit from "@/components/GrowthAudit";
+import { getProjectImageGroups } from "@/lib/designs";
 const Process = dynamic(() => import("@/sections/Process"));
 const Why = dynamic(() => import("@/sections/Why"));
 const CaseStudies = dynamic(() => import("@/sections/CaseStudies"));
@@ -17,7 +18,7 @@ export default function Page() {
     <> 
       <Navbar />
       <main id="page-content">
-        <Hero /><Why /><Process /><CaseStudies /><GrowthAudit /><Outcomes /><Testimonials /><Partners /><Contact />
+        <Hero /><Why /><Process /><CaseStudies imageGroups={getProjectImageGroups()} /><GrowthAudit /><Outcomes /><Testimonials /><Partners /><Contact />
       </main>
       <Footer />
       <FloatingWhatsApp />

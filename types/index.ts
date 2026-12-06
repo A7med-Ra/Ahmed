@@ -4,6 +4,7 @@ export type Project = {
   category: string;
   image: string;
   comingSoon?: boolean;
+  contentInProgress?: boolean;
   comingSoonTitle?: Record<Lang, string>;
   comingSoonDescription?: Record<Lang, string>;
 };

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic, IBM_Plex_Sans } from "next/font/google";
 import { LangProvider } from "@/hooks/useLang";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -8,8 +7,6 @@ import BackToTop from "@/components/BackToTop";
 import arLocale from "@/locales/ar.json";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-const ar = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-ar", display: "swap" });
-const en = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-en", display: "swap" });
 const githubOwner = process.env.GITHUB_REPOSITORY?.split("/")[0];
 const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL || (githubOwner ? `https://${githubOwner}.github.io` : "http://localhost:3000"));
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -39,7 +36,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const ld = { "@context": "https://schema.org", "@type": "Person", name: "Ahmed Ramadan", jobTitle: "Marketing Strategist", worksFor: { "@type": "Organization", name: "NovaReach" } };
   return (
-    <html lang="ar" dir="rtl" suppressHydrationWarning className={`dark ${ar.variable} ${en.variable}`}>
+    <html lang="ar" dir="rtl" suppressHydrationWarning className="dark">
       <head>
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.add("light");document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light"}}catch{}` }} />
       </head>

@@ -1,4 +1,5 @@
 import { Project } from "@/types";
+
 export const projects: Project[] = [
   { id: "p1", category: "software", image: "/projects/1.jpg" },
   { id: "p2", category: "software", image: "/projects/2.jpg" },
@@ -6,58 +7,58 @@ export const projects: Project[] = [
   { id: "p4", category: "jewelry", image: "/projects/4.jpg" },
   { id: "p5", category: "marketing", image: "/projects/5.jpg" },
   {
-    id: "cleanova",
-    category: "services",
-    image: "",
-    comingSoon: true,
-    comingSoonTitle: { ar: "كلينوفا", en: "Cleanova" },
-    comingSoonDescription: {
-      ar: "إعادة صياغة رسائل الثقة والأمان لخدمات النظافة الاحترافية.",
-      en: "Reframing trust and safety messages for professional cleaning services.",
-    },
-  },
-  {
     id: "silver-sparkle",
     category: "services",
     image: "",
-    comingSoon: true,
+    contentInProgress: true,
     comingSoonTitle: { ar: "سيلفر سباركل", en: "Silver Sparkle" },
     comingSoonDescription: {
-      ar: "تحويل العروض التقليدية لهوية بصرية ورسائل بيعية تخطف العميل.",
-      en: "Turning traditional offers into a distinctive visual identity and sales messages that grab attention.",
+      ar: "تحويل عروض التنظيف التقليدية إلى هوية بصرية ورسائل بيعية تخطف العميل من أول نظرة.",
+      en: "Turning traditional cleaning offers into a distinctive visual identity and sales messages that grab attention.",
     },
   },
   {
-    id: "ratib",
-    category: "software",
+    id: "online-delta-store",
+    category: "services",
     image: "",
-    comingSoon: true,
-    comingSoonTitle: { ar: "رتب", en: "Ratib" },
+    contentInProgress: true,
+    comingSoonTitle: { ar: "أونلاين دلتا ستور", en: "Online Delta Store" },
     comingSoonDescription: {
-      ar: "تبسيط نظام إدارة مكاتب الاستقدام برسائل واضحة تخاطب صاحب المكتب.",
-      en: "Simplifying recruitment office management with clear messages for office owners.",
+      ar: "تسويق كراسي وتجهيزات العيادات الطبية بزاوية الراحة والاحترافية للطبيب.",
+      en: "Marketing medical clinic chairs and equipment around comfort and professionalism for doctors.",
     },
   },
   {
     id: "alkhwarizmi",
     category: "software",
     image: "",
-    comingSoon: true,
+    contentInProgress: true,
     comingSoonTitle: { ar: "الخوارزمي", en: "Alkhwarizmi" },
     comingSoonDescription: {
-      ar: "من بيع 'نظام كاشير وفوترة إلكترونية وإدارة فنادق' لبيع راحة البال والسيطرة الكاملة على التشغيل.",
+      ar: "من بيع أنظمة الكاشير والفواتير الإلكترونية وإدارة الفنادق إلى بيع راحة البال والسيطرة الكاملة على التشغيل.",
       en: "From selling cashier, e-invoicing, and hotel management software to selling peace of mind and full operational control.",
     },
   },
   {
-    id: "online-dental-store",
+    id: "ratib",
+    category: "software",
+    image: "",
+    contentInProgress: true,
+    comingSoonTitle: { ar: "رتب", en: "Ratib" },
+    comingSoonDescription: {
+      ar: "تبسيط نظام إدارة مكاتب الاستقدام برسائل واضحة تخاطب أوجاع صاحب المكتب.",
+      en: "Simplifying recruitment office management with clear messages for office owners.",
+    },
+  },
+  {
+    id: "alqimam-alshamikha",
     category: "services",
     image: "",
-    comingSoon: true,
-    comingSoonTitle: { ar: "أونلاين دنتل استور", en: "Online Delta Store" },
+    contentInProgress: true,
+    comingSoonTitle: { ar: "معهد القمم الشامخة", en: "Al Qimam Al Shamikha Institute" },
     comingSoonDescription: {
-      ar: "تسويق كراسي وتجهيزات العيادات الطبية بزاوية الراحة والاحترافية للطبيب.",
-      en: "Marketing medical clinic chairs and equipment around comfort and professionalism for doctors.",
+      ar: "صياغة حملات متكاملة تجمع بين الوعي الصحي والعروض القوية لجذب المشتركين.",
+      en: "Creating integrated campaigns that combine health awareness with strong offers to attract new members.",
     },
   },
 ];

@@ -11,7 +11,7 @@ const copy = {
   ar: {
     title: "معرض التصاميم",
     subtitle: "مجموعة من التصاميم والحملات.",
-    empty: "سيتم إضافة أحدث التصاميم قريباً",
+    empty: "ستُضاف أحدث التصاميم قريباً",
     close: "إغلاق",
     previous: "التصميم السابق",
     next: "التصميم التالي",
@@ -34,9 +34,7 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
   const current = index >= 0 ? items[index] : null;
 
   const move = (direction: number) => {
-    if (index >= 0 && items.length > 0) {
-      setSelected(items[(index + direction + items.length) % items.length].id);
-    }
+    if (index >= 0 && items.length > 0) setSelected(items[(index + direction + items.length) % items.length].id);
   };
 
   useEffect(() => {
@@ -46,11 +44,12 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
       if (event.key === "ArrowRight") move(lang === "ar" ? -1 : 1);
       if (event.key === "ArrowLeft") move(lang === "ar" ? 1 : -1);
     };
-    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [current, index, lang]);
 
@@ -65,12 +64,12 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
         <p className="py-16 text-center text-muted">{text.empty}</p>
       ) : (
         <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map(item => <button
+          {items.map((item, itemIndex) => <button
             key={item.id}
             type="button"
             onClick={() => setSelected(item.id)}
-            aria-label={item.title}
-            className="block w-full overflow-hidden rounded-2xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            aria-label={`${item.title}, ${itemIndex + 1} / ${items.length}`}
+            className="gallery-item block w-full overflow-hidden rounded-2xl text-start transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
             <img src={asset(item.image)} alt={item.title} loading="lazy" decoding="async" className="block h-auto w-full rounded-2xl object-contain" />
           </button>)}
@@ -78,7 +77,7 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
       )}
     </main>
     {current && <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
@@ -88,7 +87,7 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
       {items.length > 1 && <button type="button" onClick={event => { event.stopPropagation(); move(-1); }} aria-label={text.previous} className="absolute left-3 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:left-8"><ChevronLeft /></button>}
       <figure className="flex h-full max-h-[92vh] w-full max-w-6xl flex-col items-center justify-center" onClick={event => event.stopPropagation()}>
         <img src={asset(current.image)} alt={current.title} className="max-h-[82vh] max-w-full object-contain" />
-        <figcaption className="mt-3 text-center text-white">{current.title}</figcaption>
+        <figcaption className="mt-3 text-center text-white">{current.title}<span className="ms-3 text-white/60">{index + 1} / {items.length}</span></figcaption>
       </figure>
       {items.length > 1 && <button type="button" onClick={event => { event.stopPropagation(); move(1); }} aria-label={text.next} className="absolute right-3 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:right-8"><ChevronRight /></button>}
     </div>}
